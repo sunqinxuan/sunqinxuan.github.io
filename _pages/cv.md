@@ -13,7 +13,8 @@ redirect_from:
 
 ## 个人信息
 
-* **出生年月**：1991.01　　**英语**：CET-6（573 分）　　**GitHub**：[sunqinxuan](https://github.com/sunqinxuan)
+* **出生年月**：1991.01　　**英语**：CET-6（573 分）
+* **邮箱**：[sunqinxuan@outlook.com](mailto:sunqinxuan@outlook.com)　　**GitHub**：[sunqinxuan](https://github.com/sunqinxuan)
 
 ## 教育背景
 
@@ -71,9 +72,9 @@ redirect_from:
 
 ## 发表论文
 
-  <ul>{% for post in site.publications reversed %}
+  <ul>{% for post in site.publications reversed %}{% unless post.excerpt contains "Thesis" or post.excerpt contains "Dissertation" %}
     {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+  {% endunless %}{% endfor %}</ul>
 
 **其他合作论文**
 
@@ -103,12 +104,6 @@ redirect_from:
 
 ## 获奖情况
 
-* 2010.10　北京航空航天大学大学生物理竞赛 二等奖
 * 2011.05　全国大学生英语竞赛 三等奖
-* 2011.05　北京航空航天大学第 21 届冯如杯学生学术科技作品竞赛 三等奖
-* 2011.06　富士通杯北航第七届电子创新大赛 三等奖
 * 2012.05　北京航空航天大学第 22 届冯如杯学生学术科技作品竞赛 三等奖
-* 2012.05　北京航空航天大学第八届电子创新大赛 二等奖
 * 2012.06　北京市大学生电子设计竞赛 三等奖
-* 2012.12　北京航空航天大学 2011-2012 学年社会工作优秀奖学金 二等奖
-* 2012.12　北京航空航天大学 2011-2012 学年科技竞赛优秀奖学金 三等奖
