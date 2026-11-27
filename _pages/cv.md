@@ -72,9 +72,10 @@ redirect_from:
 
 ## 发表论文
 
-  <ul>{% for post in site.publications reversed %}{% unless post.excerpt contains "Thesis" or post.excerpt contains "Dissertation" %}
+{% assign pub_items = site.publications | where_exp: "p", "p.pubtype != 'thesis'" %}
+  <ul>{% for post in pub_items reversed %}
     {% include archive-single-cv.html %}
-  {% endunless %}{% endfor %}</ul>
+  {% endfor %}</ul>
 
 **其他合作论文**
 
