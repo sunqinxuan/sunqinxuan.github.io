@@ -17,15 +17,15 @@ description: 孙沁璇的豆瓣记录：356 本书、117 部电影、36 款游�
 <div class="stat"><div class="s"><b>{{ books | size }}</b><span>本书</span></div><div class="s"><b>{{ movies | size }}</b><span>部电影</span></div><div class="s"><b>{{ games | size }}</b><span>款游戏</span></div><div class="s"><b>{{ ncomments }}</b><span>条短评</span></div></div>
 <div class="tabs" id="mtabs"><button class="tab on" data-k="book">书<span class="n">{{ books | size }}</span></button><button type="button" class="tab" aria-pressed="false" data-k="movie">电影<span class="n">{{ movies | size }}</span></button><button type="button" class="tab" aria-pressed="false" data-k="game">游戏<span class="n">{{ games | size }}</span></button></div>
 <div class="mlist" id="mk-book">
-{% for d in books %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% for d in books %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><div class="mi-h"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r" title="{{ d.rating }} 星"><span class="st" style="--w:{{ d.rating | times: 20 }}%"></span></span>{% endif %}</div>{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
 {% endfor %}
 </div>
 <div class="mlist" id="mk-movie" style="display:none">
-{% for d in movies %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% for d in movies %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><div class="mi-h"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r" title="{{ d.rating }} 星"><span class="st" style="--w:{{ d.rating | times: 20 }}%"></span></span>{% endif %}</div>{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
 {% endfor %}
 </div>
 <div class="mlist" id="mk-game" style="display:none">
-{% for d in games %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% for d in games %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><div class="mi-h"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r" title="{{ d.rating }} 星"><span class="st" style="--w:{{ d.rating | times: 20 }}%"></span></span>{% endif %}</div>{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
 {% endfor %}
 </div>
 <p class="cvnote" style="text-align:center;margin-top:26px">数据取自豆瓣，更新于 2026-11</p>
