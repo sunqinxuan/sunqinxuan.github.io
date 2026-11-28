@@ -9,10 +9,18 @@ layout: site
   <div class="sub"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time> · {{ literature_label | strip | escape }}</div>
 </header>
 <style>
-  #literature-body { font-size: 17px; line-height: 1.75; max-width: 64ch; text-align: left; overflow-wrap: anywhere; }
-  #literature-body img { max-width: 100%; height: auto; }
-  #literature-body p { margin: 0 0 1em; }
-  #literature-body[data-type="poem"], #literature-body[data-type="lyrics"] { white-space: pre-wrap; }
+  #literature-body { font-size: 17px; line-height: 1.85; max-width: 62ch; text-align: left; overflow-wrap: anywhere; color: #33302b; padding-bottom: 56px; }
+  #literature-body img { max-width: 100%; height: auto; margin: 1em 0; }
+  #literature-body p { margin: 0 0 1.05em; }
+  #literature-body a { color: var(--green); }
+  #literature-body blockquote { margin: 1.4em 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--mut); }
+  #literature-body[data-type="poem"], #literature-body[data-type="lyrics"] {
+    font-family: var(--serif); font-size: 18.5px; line-height: 2.05; letter-spacing: .02em; white-space: pre-wrap; color: #2b2823;
+  }
   #literature-body[data-type="poem"] p, #literature-body[data-type="lyrics"] p { margin: 0; }
+  #literature-body[data-type="essay"] { font-size: 17.5px; line-height: 1.95; }
+  .lit-foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; color: var(--mut); }
+  .lit-foot a { color: var(--mut); }
 </style>
 <article class="sec" id="literature-body" data-type="{{ literature_type | escape }}">{{ content }}</article>
+<div class="lit-foot"><span>{{ literature_label | strip | escape }} · {{ page.date | date: '%Y 年 %m 月 %d 日' }}</span><a href="{{ '/writing/' | relative_url }}">返回列表 →</a></div>
