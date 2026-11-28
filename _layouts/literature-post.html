@@ -1,0 +1,18 @@
+---
+layout: site
+---
+{% assign literature_type = page.type %}
+{% capture literature_label %}{% case literature_type %}{% when 'poem' %}诗{% when 'essay' %}随笔{% when 'lyrics' %}译文{% else %}{{ literature_type }}{% endcase %}{% endcapture %}
+<header class="ph">
+  <div class="crumb"><a href="{{ '/writing/' | relative_url }}">← 返回文学创作</a></div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="sub"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time> · {{ literature_label | strip | escape }}</div>
+</header>
+<style>
+  #literature-body { font-size: 17px; line-height: 1.75; max-width: 64ch; text-align: left; overflow-wrap: anywhere; }
+  #literature-body img { max-width: 100%; height: auto; }
+  #literature-body p { margin: 0 0 1em; }
+  #literature-body[data-type="poem"], #literature-body[data-type="lyrics"] { white-space: pre-wrap; }
+  #literature-body[data-type="poem"] p, #literature-body[data-type="lyrics"] p { margin: 0; }
+</style>
+<article class="sec" id="literature-body" data-type="{{ literature_type | escape }}">{{ content }}</article>

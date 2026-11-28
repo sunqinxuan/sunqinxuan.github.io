@@ -1,0 +1,33 @@
+---
+layout: site
+title: 读书观影
+permalink: /media/
+nav: life
+description: 孙沁璇的豆瓣记录：356 本书、117 部电影、36 款游戏。
+---
+{% assign books = site.data.douban.books | sort: 'date' | reverse %}
+{% assign movies = site.data.douban.movies | sort: 'date' | reverse %}
+{% assign games = site.data.douban.games | sort: 'date' | reverse %}
+<section class="page on">
+<div class="ph"><div class="crumb">Life / 03</div><h1>读书观影</h1><p class="sub">豆瓣记录同步而来。推理小说是主力，电影偏爱剧情与悬疑，游戏多是双人和纸嫁衣。</p></div>
+<div class="stat"><div class="s"><b>{{ books | size }}</b><span>本书</span></div><div class="s"><b>{{ movies | size }}</b><span>部电影</span></div><div class="s"><b>{{ games | size }}</b><span>款游戏</span></div><div class="s"><b>85</b><span>条短评</span></div></div>
+<div class="tabs" id="mtabs"><button class="tab on" data-k="book">书<span class="n">{{ books | size }}</span></button><button class="tab" data-k="movie">电影<span class="n">{{ movies | size }}</span></button><button class="tab" data-k="game">游戏<span class="n">{{ games | size }}</span></button></div>
+<div class="mlist" id="mk-book">
+{% for d in books %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% endfor %}
+</div>
+<div class="mlist" id="mk-movie" style="display:none">
+{% for d in movies %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% endfor %}
+</div>
+<div class="mlist" id="mk-game" style="display:none">
+{% for d in games %}<div class="mi"><span class="mi-d">{{ d.date }}</span><div class="mi-b"><a class="mi-t" href="{{ d.link }}" target="_blank" rel="noopener">{{ d.title }}</a>{% if d.rating and d.rating != "" %}<span class="mi-r">{{ d.rating }} 星</span>{% endif %}{% if d.comment != "" %}<div class="mi-c">{{ d.comment }}</div>{% endif %}</div></div>
+{% endfor %}
+</div>
+<p class="cvnote" style="text-align:center;margin-top:26px">数据取自豆瓣，更新于 2026-11</p>
+</section>
+<script>
+document.getElementById('mtabs').addEventListener('click',function(ev){var b=ev.target.closest('.tab');if(!b)return;
+document.querySelectorAll('#mtabs .tab').forEach(function(x){x.classList.toggle('on',x===b)});
+['book','movie','game'].forEach(function(k){var g=document.getElementById('mk-'+k);if(g)g.style.display=(k===b.dataset.k)?'':'none'});});
+</script>

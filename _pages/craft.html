@@ -1,0 +1,75 @@
+---
+layout: site
+title: 手作创作
+permalink: /craft/
+nav: life
+---
+{% assign crafts = site.data.craft | sort: 'date' | reverse %}
+{% assign craft_categories = '简笔画,工笔画,印章,扇面,刺绣,折纸' | split: ',' %}
+{% capture craft_year_values %}{% for item in crafts %}{% unless forloop.first %}|{% endunless %}{{ item.date | slice: 0, 4 }}{% endfor %}{% endcapture %}
+{% assign craft_years = craft_year_values | split: '|' | uniq | sort | reverse %}
+<div id="craft-page">
+  <header class="ph">
+    <div class="crumb"><a href="{{ '/life/' | relative_url }}">Life</a> / 手作创作</div>
+    <h1>手作创作</h1>
+    <div class="sub">笔墨、针线与纸间的日常，共 {{ crafts | size }} 件作品。</div>
+  </header>
+  <div class="tabs" id="ctabs" role="group" aria-label="按类别筛选">
+    <button class="tab" type="button" data-cat="all" aria-pressed="true">全部</button>
+    {% for category in craft_categories %}
+    <button class="tab" type="button" data-cat="{{ category }}" aria-pressed="false">{{ category }}</button>
+    {% endfor %}
+  </div>
+  <div class="tabs" id="ytabs" role="group" aria-label="按年份筛选" style="margin-top:12px">
+    <button class="tab" type="button" data-y="all" aria-pressed="true">全部年份</button>
+    {% for year in craft_years %}
+    <button class="tab" type="button" data-y="{{ year }}" aria-pressed="false">{{ year }}</button>
+    {% endfor %}
+  </div>
+  <div class="wall" id="wall">
+    {% for item in crafts %}
+    {% assign craft_year = item.date | slice: 0, 4 %}
+    <div class="w" data-cat="{{ item.cat | escape }}" data-y="{{ craft_year }}">
+      <img src="{{ '/images/craft/' | append: item.file | relative_url }}" alt="{{ item.name | escape }}" loading="lazy" decoding="async">
+      <div class="cap">{{ item.name | escape }} · {{ item.date }} · {{ item.cat | escape }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="sub" id="craft-empty" role="status" style="display:none">暂无符合筛选条件的作品。</p>
+</div>
+<style>
+  #craft-page .tab[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  #craft-page .wall .w { cursor: default; }
+</style>
+<script>
+(function () {
+  var category = 'all';
+  var year = 'all';
+  var wall = document.getElementById('wall');
+  var empty = document.getElementById('craft-empty');
+  function filterCrafts() {
+    var visible = 0;
+    wall.querySelectorAll('.w').forEach(function (item) {
+      var match = (category === 'all' || item.dataset.cat === category) &&
+        (year === 'all' || item.dataset.y === year);
+      item.style.display = match ? '' : 'none';
+      if (match) visible += 1;
+    });
+    empty.style.display = visible ? 'none' : '';
+  }
+  ['ctabs', 'ytabs'].forEach(function (id) {
+    var tabs = document.getElementById(id);
+    tabs.addEventListener('click', function (ev) {
+      var button = ev.target.closest('.tab');
+      if (!button || !tabs.contains(button)) return;
+      tabs.querySelectorAll('.tab').forEach(function (tab) {
+        tab.setAttribute('aria-pressed', tab === button ? 'true' : 'false');
+      });
+      if (id === 'ctabs') category = button.dataset.cat;
+      else year = button.dataset.y;
+      filterCrafts();
+    });
+  });
+  filterCrafts();
+}());
+</script>

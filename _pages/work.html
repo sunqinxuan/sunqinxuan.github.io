@@ -1,0 +1,36 @@
+---
+layout: site
+title: 研究与工程
+permalink: /work/
+nav: work
+description: 孙沁璇的四条研究主线：面-线与多模态特征 SLAM、环视与多传感器标定、惯导与磁导航、感知工程与装备。
+---
+
+<section class="page on">
+<div class="ph"><div class="crumb">Work</div><h1>研究与工程</h1><p class="sub">四条研究主线。每条主线把论文、项目与研究记录放在一起，一条线在一页里看完。</p></div>
+<div class="tabs" id="wtabs">
+{% for t in site.data.work.themes %}<button class="tab{% if forloop.first %} on{% endif %}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.pubs.size | plus: t.projs.size }}</span></button>{% endfor %}
+</div>
+{% for t in site.data.work.themes %}
+<div class="tpane{% if forloop.first %} on{% endif %}" id="tp-{{ t.id }}">
+  <p style="color:#514a41;font-size:16px;margin:18px 0 6px;max-width:64ch">{{ t.sub }}</p>
+  <div class="sec-h" style="margin-top:26px"><h2 style="font-size:19px">论文</h2><span class="more">{{ t.pubs.size }} 篇</span></div>
+  {% for p in t.pubs %}<div class="pub"><div class="yr">{{ p.date | slice: 0,4 }}</div><div><h4><a href="{{ p.permalink | relative_url }}">{{ p.title }}</a></h4><div class="au">{{ p.venue }} · {{ p.date }}</div>{% if p.excerpt != "" %}<div class="ve">{{ p.excerpt | slice: 0,150 }}</div>{% endif %}</div></div>
+  {% endfor %}
+  <div class="sec-h" style="margin-top:34px"><h2 style="font-size:19px">项目</h2><span class="more">{{ t.projs.size }} 个</span></div>
+  {% for p in t.projs %}<a class="rt" href="{{ p.permalink | relative_url }}"><span class="d">{{ p.date }}</span><span class="t">{{ p.title }}</span><span class="k">{{ p.type | default: "项目" }}</span></a>
+  {% endfor %}
+  {% if t.posts.size > 0 %}
+  <div class="sec-h" style="margin-top:34px"><h2 style="font-size:19px">研究记录</h2><span class="more">{{ t.posts.size }} 篇</span></div>
+  {% for p in t.posts %}<a class="rt" href="{{ p.permalink | relative_url }}"><span class="d">{{ p.date }}</span><span class="t">{{ p.title }}</span><span class="k">记录</span></a>
+  {% endfor %}{% endif %}
+</div>
+{% endfor %}
+</section>
+
+<script>
+document.getElementById('wtabs').addEventListener('click',function(ev){var b=ev.target.closest('.tab');if(!b)return;
+document.querySelectorAll('#wtabs .tab').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('.tpane').forEach(function(p){p.classList.toggle('on',p.id==='tp-'+b.dataset.t)});});
+if(location.hash){var t=location.hash.slice(1);var b=document.querySelector('#wtabs .tab[data-t="'+t+'"]');if(b)b.click();}
+</script>

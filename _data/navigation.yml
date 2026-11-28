@@ -1,20 +1,10 @@
 # main links links
 main:
-  - title: "Publications"
-    url: /publications/
+  - title: "Work"
+    url: /work/
 
-  - title: "Projects"
-    url: /projects/    
+  - title: "Life"
+    url: /life/
 
-  - title: "Research Journal"
-    url: /journal/
-
-  - title: "Literature"
-    url: /literature/    
-    
-  - title: "Portfolio"
-    url: /portfolio/
-        
   - title: "CV"
     url: /cv/
-    

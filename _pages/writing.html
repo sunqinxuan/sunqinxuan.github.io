@@ -1,0 +1,63 @@
+---
+layout: site
+title: 文学创作
+permalink: /writing/
+nav: life
+---
+
+<div id="writing-page">
+  <header class="ph">
+    <div class="crumb"><a href="{{ '/life/' | relative_url }}">Life</a> / 文学创作</div>
+    <h1>文学创作</h1>
+    <div class="sub">诗、随笔与译文，共 {{ site.literature | size }} 篇。</div>
+  </header>
+  <div class="tabs" id="littabs" role="group" aria-label="按体裁筛选">
+    <button class="tab" type="button" data-lt="all" aria-pressed="true">全部</button>
+    <button class="tab" type="button" data-lt="poem" aria-pressed="false">诗</button>
+    <button class="tab" type="button" data-lt="essay" aria-pressed="false">随笔</button>
+    <button class="tab" type="button" data-lt="lyrics" aria-pressed="false">译文</button>
+  </div>
+  <div id="litgrid">
+    {% assign literature_years = site.literature | group_by_exp: 'post', "post.date | date: '%Y'" | sort: 'name' | reverse %}
+    {% for year in literature_years %}
+    <section class="sec" data-year="{{ year.name }}" aria-labelledby="writing-year-{{ year.name }}">
+      <div class="sec-h"><h2 id="writing-year-{{ year.name }}">{{ year.name }}</h2></div>
+      <div class="grid g2">
+        {% assign year_posts = year.items | sort: 'date' | reverse %}
+        {% for post in year_posts %}
+        <a class="card" data-lt="{{ post.type | escape }}" href="{{ post.permalink | default: post.url | relative_url }}">
+          <div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time> · {% case post.type %}{% when 'poem' %}诗{% when 'essay' %}随笔{% when 'lyrics' %}译文{% else %}{{ post.type | escape }}{% endcase %}</div>
+          <h4 style="margin-top:6px">{{ post.title | escape }}</h4>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<style>
+  #writing-page .tab[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+</style>
+<script>
+(function () {
+  var tabs = document.getElementById('littabs');
+  var years = document.querySelectorAll('#litgrid [data-year]');
+  tabs.addEventListener('click', function (ev) {
+    var button = ev.target.closest('.tab');
+    if (!button || !tabs.contains(button)) return;
+    tabs.querySelectorAll('.tab').forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab === button ? 'true' : 'false');
+    });
+    var filter = button.dataset.lt;
+    years.forEach(function (year) {
+      var visible = 0;
+      year.querySelectorAll('.card').forEach(function (card) {
+        var match = filter === 'all' || card.dataset.lt === filter;
+        card.style.display = match ? '' : 'none';
+        if (match) visible += 1;
+      });
+      year.style.display = visible ? '' : 'none';
+    });
+  });
+}());
+</script>
