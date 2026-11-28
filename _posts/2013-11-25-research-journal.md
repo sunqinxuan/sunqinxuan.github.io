@@ -1,7 +1,7 @@
 ---
 title: 'ICP实现'
 date: 2013-10-30
-permalink: /posts/research-journal-2013-10/
+permalink: /posts/research-journal-2013-11/
 tags:
   - research journal
 ---

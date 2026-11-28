@@ -21,8 +21,8 @@ description: 孙沁璇的个人主页：多模态 SLAM、惯性/磁导航、手�
     <a class="gate work" href="{{ '/work/' | relative_url }}"><div class="gate-k">Work</div><h3>研究与工程</h3><p>4 条研究主线 · 10 篇论文 · 19 个项目 · 39 篇记录</p><div class="arw">↗</div></a>
     <a class="gate life" href="{{ '/life/' | relative_url }}"><div class="gate-k">Life</div><h3>生活与记录</h3><p>216 篇文字 · 153 件手作 · 509 条读书观影</p><div class="arw">↗</div></a>
   </div>
-  <div class="sec"><div class="sec-h"><h2>最近</h2><span class="more">全部 →</span></div>
-    {% for r in site.data.recent %}<a class="rt" href="{{ r.u | default: '#' | relative_url }}"><span class="d">{{ r.d }}</span><span class="t">{{ r.t }}</span><span class="k">{{ r.k }}</span></a>
+  <div class="sec"><div class="sec-h"><h2>最近</h2><span class="more">最近 6 条</span></div>
+    {% for r in site.data.recent %}{% if r.u != empty %}<a class="rt" href="{{ r.u | relative_url }}">{% else %}<div class="rt">{% endif %}<span class="d">{{ r.d }}</span><span class="t">{{ r.t }}</span><span class="k">{{ r.k }}</span>{% if r.u != empty %}</a>{% else %}</div>{% endif %}
     {% endfor %}
   </div>
   <div class="sec"><div class="sec-h"><h2>研究主线</h2><span class="more"><a href="{{ '/work/' | relative_url }}">进入 →</a></span></div>

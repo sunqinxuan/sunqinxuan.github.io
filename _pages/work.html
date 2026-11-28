@@ -9,7 +9,7 @@ description: 孙沁璇的四条研究主线：面-线与多模态特征 SLAM、�
 <section class="page on">
 <div class="ph"><div class="crumb">Work</div><h1>研究与工程</h1><p class="sub">四条研究主线。每条主线把论文、项目与研究记录放在一起，一条线在一页里看完。</p></div>
 <div class="tabs" id="wtabs">
-{% for t in site.data.work.themes %}<button class="tab{% if forloop.first %} on{% endif %}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.pubs.size | plus: t.projs.size }}</span></button>{% endfor %}
+{% for t in site.data.work.themes %}<button type="button" class="tab{% if forloop.first %} on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.pubs.size | plus: t.projs.size }}</span></button>{% endfor %}
 </div>
 {% for t in site.data.work.themes %}
 <div class="tpane{% if forloop.first %} on{% endif %}" id="tp-{{ t.id }}">
@@ -30,7 +30,7 @@ description: 孙沁璇的四条研究主线：面-线与多模态特征 SLAM、�
 
 <script>
 document.getElementById('wtabs').addEventListener('click',function(ev){var b=ev.target.closest('.tab');if(!b)return;
-document.querySelectorAll('#wtabs .tab').forEach(function(x){x.classList.toggle('on',x===b)});
-document.querySelectorAll('.tpane').forEach(function(p){p.classList.toggle('on',p.id==='tp-'+b.dataset.t)});});
+document.querySelectorAll('#wtabs .tab').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('.tpane').forEach(function(p){var on=p.id==='tp-'+b.dataset.t;p.classList.toggle('on',on);p.setAttribute('aria-hidden',on?'false':'true')});});
 if(location.hash){var t=location.hash.slice(1);var b=document.querySelector('#wtabs .tab[data-t="'+t+'"]');if(b)b.click();}
 </script>
