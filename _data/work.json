@@ -53,71 +53,84 @@
      "title": "RGB-D SLAM for mobile robots using STING-based Plane Extraction",
      "date": "2016-05-15",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2016-05-15-STING-SLAM"
     },
     {
      "title": "Plane-Edge-Fusion-based SLAM in Indoor Environments",
      "date": "2017-12-01",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2017-12-01-plane-edge-SLAM"
     },
     {
      "title": "plane-line-shadow-SLAM",
      "date": "2019-06-03",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2019-06-03-shadow-SLAM"
     },
     {
      "title": "Association and Optimization of Hybrid Features based on Multi-Hypothesis Framework",
      "date": "2019-12-27",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2019-12-27-plane-line-SLAM"
     },
     {
      "title": "RGB-D Visual Odometry based on Plane-Line Feature Fusion",
      "date": "2020-08-10",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2020-08-10-plane-line-VO"
     },
     {
      "title": "Backend Global Graph Optimization: Pose Parameterization and Jacobian Solution Scheme",
      "date": "2021-11-05",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2021-11-05-pose-graph-optimization"
     },
     {
      "title": "Semantic Line Segment Fitting and Registration Scheme for AVP Applications",
      "date": "2022-05-08",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2022-05-08-line-extraction-matching"
     },
     {
      "title": "Semantic GICP-based Point Cloud Registration",
      "date": "2022-05-26",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2022-05-26-sgicp"
     }
    ],
    "posts": [
     {
      "title": "Semantic SLAM 相关方案调研",
-     "date": "2022-03-31"
+     "date": "2022-03-31",
+     "permalink": "/posts/research-journal-2022-03-31-semantic-slam/"
     },
     {
      "title": "Ideas about the homography constraint-based ORB-SLAM",
-     "date": "2019-05-07"
+     "date": "2019-05-07",
+     "permalink": "/posts/research-journal-2019-05-07-plane-orb-slam/"
     },
     {
      "title": "Plane Fusion",
-     "date": "2019-01-06"
+     "date": "2019-01-06",
+     "permalink": "/posts/research-journal-2019-01-06-plane-fusion/"
     },
     {
      "title": "Plane Feature and Projective Shadow based SLAM",
-     "date": "2017-07-07"
+     "date": "2017-07-07",
+     "permalink": "/posts/research-journal-2017-07-07-pfps-slam/"
     },
     {
      "title": "平面配准相关方案与实验记录",
-     "date": "2015-12-22"
+     "date": "2015-12-22",
+     "permalink": "/posts/research-journal-2015-12-22-plane-matching/"
     }
    ]
   },
@@ -139,25 +152,29 @@
      "title": "Intrinsic and Extrinsic Calibration for Around-View Fisheye Cameras",
      "date": "2021-09-21",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2021-09-21-avm-calibration"
     },
     {
      "title": "Around View Mapping for Advanced Driver Assistance Systems",
      "date": "2021-10-13",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2021-10-13-avm"
     },
     {
      "title": "Online Extrinsic Calibration of RGB and ToF Cameras",
      "date": "2023-01-17",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2023-01-17-extrinsic-calibration"
     }
    ],
    "posts": [
     {
      "title": "Extrinsic Calibration of Qualysis and Kinect 2.0",
-     "date": "2019-07-08"
+     "date": "2019-07-08",
+     "permalink": "/posts/research-journal-2019-07-08-calibration-kinect2-qualisys/"
     }
    ]
   },
@@ -179,51 +196,60 @@
      "title": "PSINS-based Inertial Navigation System",
      "date": "2023-06-07",
      "type": "Experimental Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2023-06-07-ins"
     },
     {
      "title": "Tolles-Lawson Model-based Aeromagnetic Compensation",
      "date": "2024-05-06",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2024-05-06-mag-compensation"
     },
     {
      "title": "Orientation Estimation for Triaxial Magnetometer in Non-Uniform Magnetic Field Environments",
      "date": "2024-05-13",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2024-05-13-mag-alignment"
     },
     {
      "title": "Magnetic Interference Compensation Based on Ellipsoid Fitting",
      "date": "2024-07-09",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2024-07-09-compensation"
     },
     {
      "title": "Online Update of Compensation Model",
      "date": "2024-11-21",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2024-11-21-compensation"
     },
     {
      "title": "Misalignment Error Computation",
      "date": "2024-12-02",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2024-12-02"
     }
    ],
    "posts": [
     {
      "title": "Tolles-Lawson Model for Aeromagnetic Compensation",
-     "date": "2024-04-17"
+     "date": "2024-04-17",
+     "permalink": "/posts/research-journal-2024-04-17-tl-model"
     },
     {
      "title": "PSINS惯导算法调试与公开数据集测试",
-     "date": "2023-05-17"
+     "date": "2023-05-17",
+     "permalink": "/posts/research-journal-2023-05-17-psins-dataset"
     },
     {
      "title": "VINS中的加速度-位移公式",
-     "date": "2023-04-23"
+     "date": "2023-04-23",
+     "permalink": "/posts/research-journal-2023-04-23-acceleration-position"
     }
    ]
   },
@@ -252,135 +278,167 @@
      "title": "Nearest Distance Calculation Based on GJK Algorithm",
      "date": "2014-07-25",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2014-07-25-gjk-nearpt"
     },
     {
      "title": "Kinect-based Localization and Mapping for Service Robot",
      "date": "2014-12-21",
      "type": "Research Project",
-     "excerpt": "..."
+     "excerpt": "...",
+     "permalink": "/projects/2014-12-21-report-Kinect-mapping"
     }
    ],
    "posts": [
     {
      "title": "Incremental Calculation of RMSE",
-     "date": "2025-03-31"
+     "date": "2025-03-31",
+     "permalink": "/posts/research-journal-2025-03-31"
     },
     {
      "title": "3D NDT",
-     "date": "2024-04-25"
+     "date": "2024-04-25",
+     "permalink": "/posts/research-journal-2024-04-25-3d-ndt"
     },
     {
      "title": "Patents by Walter E Tolles relating Tolles-Lawson Model",
-     "date": "2024-04-03"
+     "date": "2024-04-03",
+     "permalink": "/posts/research-journal-2024-04-03-tolles-lawson-patent/"
     },
     {
      "title": "RK3588接口调试",
-     "date": "2023-12-06"
+     "date": "2023-12-06",
+     "permalink": "/posts/research-journal-2023-12-06-rk3588"
     },
     {
      "title": "Information of DAF-MIT AIA Open Flight Data",
-     "date": "2023-11-27"
+     "date": "2023-11-27",
+     "permalink": "/posts/research-journal-2023-11-27-dataset-description"
     },
     {
      "title": "MIT Challenge Dataset Pre-selection",
-     "date": "2023-11-24"
+     "date": "2023-11-24",
+     "permalink": "/posts/research-journal-2023-11-24-preselection"
     },
     {
      "title": "Linux服务器conda环境配置",
-     "date": "2023-11-13"
+     "date": "2023-11-13",
+     "permalink": "/posts/research-journal-2023-11-13-linux-conda"
     },
     {
      "title": "ZED2深度相机调试记录",
-     "date": "2023-06-07"
+     "date": "2023-06-07",
+     "permalink": "/posts/research-journal-2023-06-07-zed2-debug"
     },
     {
      "title": "SPmodel on Manifold",
-     "date": "2023-05-22"
+     "date": "2023-05-22",
+     "permalink": "/posts/research-journal-2023-05-22-MSPmodel"
     },
     {
      "title": "惯性器件相关物理信号的噪声单位",
-     "date": "2023-05-10"
+     "date": "2023-05-10",
+     "permalink": "/posts/research-journal-2023-05-10-imu-noise-unit"
     },
     {
      "title": "无人机仿真平台搭建过程记录",
-     "date": "2023-02-23"
+     "date": "2023-02-23",
+     "permalink": "/posts/research-journal-2023-02-23-uav-simulation"
     },
     {
      "title": "低空中小型无人机机载导航传感器调研与选型",
-     "date": "2022-12-27"
+     "date": "2022-12-27",
+     "permalink": "/posts/research-journal-2022-12-27-uav-survey"
     },
     {
      "title": "ROS节点内存泄漏问题调试",
-     "date": "2022-06-10"
+     "date": "2022-06-10",
+     "permalink": "/posts/research-journal-2022-06-10-leak-debug"
     },
     {
      "title": "Caltech Lane Detection源码学习笔记",
-     "date": "2022-04-26"
+     "date": "2022-04-26",
+     "permalink": "/posts/2022-04-26-research-journal-caltech-learning"
     },
     {
      "title": "车道线检测相关方案调研",
-     "date": "2022-04-02"
+     "date": "2022-04-02",
+     "permalink": "/posts/2022-04-02-research-journal-lane-extract-review"
     },
     {
      "title": "Active Structure from Motion",
-     "date": "2018-06-07"
+     "date": "2018-06-07",
+     "permalink": "/posts/research-journal-2018-06-07-active-sfm/"
     },
     {
      "title": "基于位姿图的后端优化实现方案",
-     "date": "2017-09-13"
+     "date": "2017-09-13",
+     "permalink": "/posts/research-journal-2017-09-PGO/"
     },
     {
      "title": "视觉控制课程大作业",
-     "date": "2017-06-22"
+     "date": "2017-06-22",
+     "permalink": "/posts/research-journal-2017-06-22"
     },
     {
      "title": "Lyapunov-Based Control课程大作业",
-     "date": "2017-06-06"
+     "date": "2017-06-06",
+     "permalink": "/posts/research-journal-2017-06-06"
     },
     {
      "title": "运筹学课程大作业",
-     "date": "2017-05-20"
+     "date": "2017-05-20",
+     "permalink": "/posts/research-journal-2017-05-20"
     },
     {
      "title": "ideas about the spherical pps",
-     "date": "2017-02-14"
+     "date": "2017-02-14",
+     "permalink": "/posts/research-journal-2017-02-14/"
     },
     {
      "title": "Kinect深度误差分析",
-     "date": "2015-10-17"
+     "date": "2015-10-17",
+     "permalink": "/posts/research-journal-2015-10/"
     },
     {
      "title": "日本前桥工科大学交流",
-     "date": "2015-09-29"
+     "date": "2015-09-29",
+     "permalink": "/posts/research-journal-2015-09-Maebashi/"
     },
     {
      "title": "相关方法调研与分析",
-     "date": "2015-09-29"
+     "date": "2015-09-29",
+     "permalink": "/posts/research-journal-2015-09/"
     },
     {
      "title": "点云预处理",
-     "date": "2015-06-12"
+     "date": "2015-06-12",
+     "permalink": "/posts/research-journal-2015-06/"
     },
     {
      "title": "点云配准",
-     "date": "2014-04-01"
+     "date": "2014-04-01",
+     "permalink": "/posts/research-journal-2014-04/"
     },
     {
      "title": "ICP学习与调研",
-     "date": "2013-10-30"
+     "date": "2013-10-30",
+     "permalink": "/posts/research-journal-2013-10/"
     },
     {
      "title": "ICP实现",
-     "date": "2013-10-30"
+     "date": "2013-10-30",
+     "permalink": "/posts/research-journal-2013-11/"
     },
     {
      "title": "相关文献调研",
-     "date": "2013-09-29"
+     "date": "2013-09-29",
+     "permalink": "/posts/research-journal-2013-09/"
     },
     {
      "title": "点云融合",
-     "date": "2013-07-26"
+     "date": "2013-07-26",
+     "permalink": "/posts/research-journal-2013-07/"
     }
    ]
   }

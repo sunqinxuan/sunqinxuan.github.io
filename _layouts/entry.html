@@ -1,0 +1,32 @@
+---
+layout: site
+---
+{% if page.collection == "publications" %}{% assign kind = "论文" %}{% elsif page.collection == "projects" %}{% assign kind = "项目" %}{% else %}{% assign kind = "研究记录" %}{% endif %}
+<header class="ph">
+  <div class="crumb"><a href="{{ '/work/' | relative_url }}">← 返回研究与工程</a></div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="sub"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %m 月' }}</time>{% if page.venue %} · {{ page.venue | escape }}{% endif %}{% if page.type and page.type != "" %} · {{ page.type | escape }}{% endif %}{% if page.location %} · {{ page.location | escape }}{% endif %}</div>
+</header>
+<style>
+  .entry-body{font-size:17px;line-height:1.85;max-width:68ch;color:#33302b;overflow-wrap:anywhere;padding:34px 0 0}
+  .entry-body h2{font-size:21px;margin:1.9em 0 .7em}
+  .entry-body h3{font-size:17.5px;margin:1.6em 0 .6em}
+  .entry-body p{margin:0 0 1.05em}
+  .entry-body a{color:var(--green);border-bottom:1px solid #cfdcd5}
+  .entry-body img{max-width:100%;height:auto;margin:1.2em 0;border-radius:8px}
+  .entry-body ul,.entry-body ol{margin:0 0 1.1em;padding-left:1.3em}
+  .entry-body li{margin:.35em 0}
+  .entry-body blockquote{margin:1.4em 0;padding-left:16px;border-left:2px solid var(--line);color:var(--mut)}
+  .entry-body pre{background:#f4f1ea;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.6}
+  .entry-body code{background:#f4f1ea;padding:1px 5px;border-radius:4px;font-size:.92em}
+  .entry-body pre code{background:none;padding:0}
+  .entry-cite{margin:34px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.8;color:#514a41;max-width:68ch}
+  .entry-cite b{display:block;font-size:12px;letter-spacing:.08em;color:var(--mut);margin-bottom:6px;font-weight:600}
+  .entry-act{margin-top:22px}
+  .lit-foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+  .lit-foot a{color:var(--mut)}
+</style>
+<article class="sec entry-body">{{ content }}</article>
+{% if page.paperurl and page.paperurl != "" %}<div class="entry-act"><a class="btn" href="{{ page.paperurl }}" target="_blank" rel="noopener">查看原文 ↗</a></div>{% endif %}
+{% if page.citation and page.citation != "" %}<div class="entry-cite"><b>引用</b>{{ page.citation }}</div>{% endif %}
+<div class="lit-foot"><span>{{ kind }} · {{ page.date | date: '%Y 年 %m 月 %d 日' }}</span><a href="{{ '/work/' | relative_url }}">返回列表 →</a></div>
