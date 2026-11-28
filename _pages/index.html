@@ -21,9 +21,10 @@ description: 孙沁璇的个人主页：多模态 SLAM、惯性/磁导航、手�
     <a class="gate work" href="{{ '/work/' | relative_url }}"><div class="gate-k">Work</div><h3>研究与工程</h3><p>4 条研究主线 · 10 篇论文 · 19 个项目 · 39 篇记录</p><div class="arw">↗</div></a>
     <a class="gate life" href="{{ '/life/' | relative_url }}"><div class="gate-k">Life</div><h3>生活与记录</h3><p>216 篇文字 · 153 件手作 · 509 条读书观影</p><div class="arw">↗</div></a>
   </div>
-  <div class="sec"><div class="sec-h"><h2>最近</h2><span class="more">最近 6 条</span></div>
-    {% for r in site.data.recent %}{% if r.u != empty %}<a class="rt" href="{{ r.u | relative_url }}">{% else %}<div class="rt">{% endif %}<span class="d">{{ r.d }}</span><span class="t">{{ r.t }}</span><span class="k">{{ r.k }}</span>{% if r.u != empty %}</a>{% else %}</div>{% endif %}
-    {% endfor %}
+  <div class="sec"><div class="sec-h"><h2>最近</h2><span class="more">按时间排序 · 最新 3 条</span></div>
+    {% capture pool %}{% for p in site.publications %}{{ p.date | date: "%Y-%m-%d" }}~S~论文~S~发表论文《{{ p.title | truncate: 40 }}》~S~{{ p.permalink | relative_url }}~E~{% endfor %}{% for t in site.data.work.themes %}{% for p in t.projs %}{{ p.date | date: "%Y-%m-%d" }}~S~项目~S~项目《{{ p.title | truncate: 40 }}》~S~{{ "/work/" | relative_url }}#{{ t.id }}~E~{% endfor %}{% endfor %}{% for p in site.posts %}{{ p.date | date: "%Y-%m-%d" }}~S~记录~S~记录《{{ p.title | truncate: 40 }}》~S~{{ p.url | relative_url }}~E~{% endfor %}{% for p in site.literature %}{{ p.date | date: "%Y-%m-%d" }}~S~文字~S~新作《{{ p.title | truncate: 40 }}》~S~{{ p.permalink | relative_url }}~E~{% endfor %}{% for c in site.data.craft %}{{ c.date }}~S~手作~S~手作《{{ c.name | replace: "_", "·" | truncate: 40 }}》~S~{{ "/craft/" | relative_url }}~E~{% endfor %}{% for b in site.data.douban.books %}{{ b.date }}~S~阅读~S~在读《{{ b.title | truncate: 40 }}》~S~{{ b.link }}~E~{% endfor %}{% for m in site.data.douban.movies %}{{ m.date }}~S~观影~S~看了《{{ m.title | truncate: 40 }}》~S~{{ m.link }}~E~{% endfor %}{% for g in site.data.douban.games %}{{ g.date }}~S~游戏~S~在玩《{{ g.title | truncate: 40 }}》~S~{{ g.link }}~E~{% endfor %}{% endcapture %}
+    {% assign pool_rows = pool | split: "~E~" | sort | reverse %}
+    {% for row in pool_rows limit: 3 %}{% assign f = row | split: "~S~" %}{% if f[1] != empty %}{% if f[3] contains "://" %}<a class="rt" href="{{ f[3] }}" target="_blank" rel="noopener">{% else %}<a class="rt" href="{{ f[3] }}">{% endif %}<span class="d">{{ f[0] }}</span><span class="t">{{ f[2] }}</span><span class="k">{{ f[1] }}</span></a>{% endif %}{% endfor %}
   </div>
   <div class="sec"><div class="sec-h"><h2>研究主线</h2><span class="more"><a href="{{ '/work/' | relative_url }}">进入 →</a></span></div>
     <div class="grid g2">
