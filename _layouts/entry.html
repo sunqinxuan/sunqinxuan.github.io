@@ -8,7 +8,7 @@ layout: site
   <div class="sub"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %m 月' }}</time>{% if page.venue %} · {{ page.venue | escape }}{% endif %}{% if page.type and page.type != "" %} · {{ page.type | escape }}{% endif %}{% if page.location %} · {{ page.location | escape }}{% endif %}</div>
 </header>
 <style>
-  .entry-body{font-size:17px;line-height:1.85;max-width:68ch;color:#33302b;overflow-wrap:anywhere;padding:22px 0 0}
+  .entry-body{font-size:17px;line-height:1.85;max-width:68ch;color:#33302b;overflow-wrap:break-word;padding:22px 0 0}
   .entry-body h2{font-size:21px;margin:1.9em 0 .7em}
   .entry-body h3{font-size:17.5px;margin:1.6em 0 .6em}
   .entry-body p{margin:0 0 1.05em}
@@ -17,9 +17,10 @@ layout: site
   .entry-body ul,.entry-body ol{margin:0 0 1.1em;padding-left:1.3em}
   .entry-body li{margin:.35em 0}
   .entry-body blockquote{margin:1.4em 0;padding-left:16px;border-left:2px solid var(--line);color:var(--mut)}
-  .entry-body pre{background:#f4f1ea;border:1px solid var(--line);border-radius:8px;padding:13px 16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
-  .entry-body code{background:#f4f1ea;padding:1px 6px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere;word-break:break-word}
+  .entry-body pre{background:#f4f1ea;border:1px solid var(--line);border-radius:8px;padding:13px 16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4}
+  .entry-body code{background:#f4f1ea;padding:1px 6px;border-radius:4px;font-size:.9em;overflow-wrap:break-word;word-break:normal}
   .entry-body pre code{background:none;padding:0;font-size:inherit;white-space:inherit;overflow-wrap:inherit}
+  .entry-body pre code span{display:inline;border:0;padding:0;margin:0;background:none;float:none}
   .entry-body iframe,.entry-body video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;margin:1.2em 0}
   .entry-body table{margin:1.5em 0;border-collapse:collapse;font-size:15px;line-height:1.6;max-width:100%}
   .entry-body th,.entry-body td{border:1px solid #ddd6c8;padding:8px 12px;text-align:left;vertical-align:top}
