@@ -7,7 +7,7 @@ description: 孙沁璇的四条研究主线：面-线与多模态特征 SLAM、�
 ---
 
 <section class="page on">
-<div class="ph"><div class="crumb">Work</div><h1>研究与工程</h1><p class="sub">四条研究主线上的论文、项目与研究记录。</p></div>
+<div class="ph"><div class="crumb">Work</div><h1>研究与工程</h1></div>
 <div class="tabs" id="wtabs">
 {% for t in site.data.work.themes %}<button type="button" class="tab{% if forloop.first %} on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.pubs.size | plus: t.projs.size }}</span></button>{% endfor %}
 </div>

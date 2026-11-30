@@ -13,7 +13,7 @@ description: 孙沁璇的豆瓣记录：356 本书、117 部电影、36 款游�
 {% for d in movies %}{% if d.comment != "" %}{% assign ncomments = ncomments | plus: 1 %}{% endif %}{% endfor %}
 {% for d in games %}{% if d.comment != "" %}{% assign ncomments = ncomments | plus: 1 %}{% endif %}{% endfor %}
 <section class="page on">
-<div class="ph"><div class="crumb">Life / 03</div><h1>读书观影</h1><p class="sub">豆瓣上的书、影、游记录。推理小说是主力，电影偏爱剧情与悬疑，游戏多是双人和纸嫁衣。</p></div>
+<div class="ph"><div class="crumb">Life / 03</div><h1>读书观影</h1></div>
 <div class="stat"><div class="s"><b>{{ books | size }}</b><span>本书</span></div><div class="s"><b>{{ movies | size }}</b><span>部电影</span></div><div class="s"><b>{{ games | size }}</b><span>款游戏</span></div><div class="s"><b>{{ ncomments }}</b><span>条短评</span></div></div>
 <div class="tabs" id="mtabs"><button class="tab on" data-k="book">书<span class="n">{{ books | size }}</span></button><button type="button" class="tab" aria-pressed="false" data-k="movie">电影<span class="n">{{ movies | size }}</span></button><button type="button" class="tab" aria-pressed="false" data-k="game">游戏<span class="n">{{ games | size }}</span></button></div>
 <div class="mlist" id="mk-book">
