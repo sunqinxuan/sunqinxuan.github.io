@@ -181,3 +181,20 @@ main{max-width:1120px;margin:0 auto;padding:0 32px 80px}
 .st::before{content:"★★★★★"}
 .st::after{content:"★★★★★";position:absolute;left:0;top:0;width:var(--w,0%);overflow:hidden;color:#dfa53f;white-space:nowrap}
 @media (max-width:900px){.mi-h{flex-wrap:wrap}}
+/* Rouge / Pygments — Solarized Light, toned for the warm paper */
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .cs,.highlight .cp{color:#93a1a1;font-style:italic}
+.highlight .k,.highlight .kc,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt{color:#859900}
+.highlight .kd{color:#268bd2}
+.highlight .o,.highlight .ow{color:#859900}
+.highlight .p{color:#586e75}
+.highlight .n,.highlight .na,.highlight .nb,.highlight .nc,.highlight .nd,.highlight .ne,.highlight .nf,.highlight .ni,.highlight .nl,.highlight .nn,.highlight .no,.highlight .nt,.highlight .nv,.highlight .nx,.highlight .py{color:#465f66}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sb,.highlight .sc,.highlight .sd,.highlight .se,.highlight .sh,.highlight .si,.highlight .sr,.highlight .ss,.highlight .m,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .mo,.highlight .il{color:#2aa198}
+.highlight .x,.highlight .gh,.highlight .gu{color:#cb4b16}
+.highlight .bp,.highlight .vc,.highlight .vg,.highlight .vi{color:#268bd2}
+.highlight .gd,.highlight .gr,.highlight .err{color:#dc322f}
+.highlight .gi{color:#859900}
+.highlight .ge{font-style:italic}
+.highlight .gs{font-weight:700}
+.highlight .w{color:#93a1a1}
+.entry-body .highlighter-rouge{margin:1.4em 0}
+.entry-body .highlighter-rouge pre{margin:0}

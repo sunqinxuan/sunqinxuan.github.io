@@ -27,5 +27,9 @@
 {{ content }}
 <div class="foot"><span>© {{ site.time | date: '%Y' }} 孙沁璇 Qinxuan Sun</span><span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span></div>
 </main>
+{% if page.collection == "posts" or page.collection == "publications" or page.collection == "projects" or page.layout == "literature-post" %}
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}
 </body>
 </html>
