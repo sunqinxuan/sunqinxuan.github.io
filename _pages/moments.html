@@ -3,10 +3,52 @@ layout: site
 title: 时光记忆
 permalink: /moments/
 nav: life
-description: 照片、视频与碎片记录。
 ---
-
-<section class="page on">
-<div class="ph"><div class="crumb">Life / 04</div><h1>时光记忆</h1></div>
-<div class="cvbox"><h4 style="font-size:18px">这里会成为时间轴</h4><p style="margin-top:8px">按年月倒序排列的卡片流，支持图片、文字与 B 站视频嵌入。内容整理中。</p></div>
-</section>
+{% assign moments = site.data.moments | sort: 'date' | reverse %}
+<div id="moments-page">
+  <header class="ph">
+    <div class="crumb"><a href="{{ '/life/' | relative_url }}">Life</a> / 时光记忆</div>
+    <h1>时光记忆</h1>
+  </header>
+  {% if moments.size > 0 %}
+  <div class="tl">
+    {% assign cur_month = "" %}
+    {% for m in moments %}
+    {% assign this_month = m.date | slice: 0, 7 %}
+    {% if this_month != cur_month %}
+    <div class="mom-ym">{{ m.date | date: "%Y 年 %-m 月" }}</div>
+    {% assign cur_month = this_month %}
+    {% endif %}
+    <article class="it">
+      <div class="mom-d">{{ m.date | date: "%-d 日" }}</div>
+      {% if m.text and m.text != "" %}<p class="mom-t">{{ m.text }}</p>{% endif %}
+      {% if m.image and m.image != "" %}
+      <figure class="mom-fig">
+        <a href="{{ m.image | relative_url }}" target="_blank" rel="noopener" aria-label="查看原图">
+          <img src="{{ m.image | relative_url }}" alt="{{ m.alt | default: '' | escape }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>点击图片查看原图</figcaption>
+      </figure>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="sub">还没有记录。</p>
+  {% endif %}
+</div>
+<style>
+#moments-page .tl{margin-top:10px}
+#moments-page .mom-ym{font-family:var(--serif);font-size:16px;color:#8d8274;letter-spacing:.09em;margin:0 0 20px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+#moments-page .tl .mom-ym{position:relative}
+#moments-page .tl .mom-ym:before{content:"";position:absolute;left:-31px;top:5px;width:9px;height:9px;border-radius:2px;background:var(--gold)}
+#moments-page .tl .it{padding:0 0 46px}
+#moments-page .tl .it:last-child{padding-bottom:0}
+#moments-page .mom-d{font-size:12.5px;color:var(--gold);letter-spacing:.08em;font-family:var(--serif)}
+#moments-page .mom-t{font-size:17px;line-height:1.9;color:#33302b;margin:10px 0 0;max-width:60ch}
+#moments-page .mom-fig{margin:20px 0 0;max-width:400px}
+#moments-page .mom-fig a{display:block;border-radius:10px;transition:transform .25s,box-shadow .25s}
+#moments-page .mom-fig a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,50,35,.13)}
+#moments-page .mom-fig img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+#moments-page .mom-fig figcaption{font-size:11.5px;color:var(--mut);margin-top:9px;letter-spacing:.02em}
+</style>
