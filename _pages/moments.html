@@ -22,6 +22,14 @@ nav: life
     <article class="it">
       <div class="mom-d">{{ m.date | date: "%-d 日" }}</div>
       {% if m.text and m.text != "" %}<p class="mom-t">{{ m.text }}</p>{% endif %}
+      {% if m.quote and m.quote != "" %}
+      <blockquote class="mom-q">
+        <p>{{ m.quote }}</p>
+        {% if m.source_url and m.source_url != "" %}
+        <footer>—— <a href="{{ m.source_url }}" target="_blank" rel="noopener">《{{ m.source_title }}》</a>{% if m.source_author and m.source_author != "" %} By {{ m.source_author }}{% endif %}</footer>
+        {% endif %}
+      </blockquote>
+      {% endif %}
       {% if m.image and m.image != "" %}
       <figure class="mom-fig">
         <a href="{{ m.image | relative_url }}" target="_blank" rel="noopener" aria-label="查看原图">
@@ -46,6 +54,11 @@ nav: life
 #moments-page .tl .it:last-child{padding-bottom:0}
 #moments-page .mom-d{font-size:12.5px;color:var(--gold);letter-spacing:.08em;font-family:var(--serif)}
 #moments-page .mom-t{font-size:17px;line-height:1.9;color:#33302b;margin:10px 0 0;max-width:60ch}
+#moments-page .mom-q{margin:16px 0 0;padding:2px 0 0 18px;border-left:2px solid var(--gold);max-width:60ch}
+#moments-page .mom-q p{font-family:var(--serif);font-size:15.5px;line-height:1.85;color:#5a5349;margin:0}
+#moments-page .mom-q footer{margin-top:10px;font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+#moments-page .mom-q footer a{color:#8a6a3c;text-decoration:none;border-bottom:1px solid #ddd0b8}
+#moments-page .mom-q footer a:hover{border-bottom-color:#8a6a3c}
 #moments-page .mom-fig{margin:20px 0 0;max-width:400px}
 #moments-page .mom-fig a{display:block;border-radius:10px;transition:transform .25s,box-shadow .25s}
 #moments-page .mom-fig a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,50,35,.13)}
