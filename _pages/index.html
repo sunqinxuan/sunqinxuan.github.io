@@ -11,12 +11,12 @@ description: 孙沁璇的个人主页：多模态 SLAM、惯性/磁导航、手�
     <div class="txt">
       <div class="eyebrow">Personal Site</div>
       <h1>孙沁璇<span class="en">Qinxuan Sun</span></h1>
-      <p class="lede">做多模态 SLAM 与传感器标定，把算法从论文做到车上、船上和台架上。业余写字、画画、读书，也带孩子。</p>
+      <p class="lede">人生如逆旅，我亦是行人。</p>
       <div class="chips"><span class="chip w">望圆科技 · SLAM 算法工程师</span><span class="chip w">控制科学与工程博士</span><span class="chip l">公孙珝哄睡师</span><span class="chip l">金牌牛马</span></div>
     </div>
     <img class="pic" src="{{ '/images/avatar.jpg' | relative_url }}" alt="孙沁璇">
   </div>
-  <div class="nowbar"><span class="spk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8"/></svg></span><span class="nowlabel">Now</span><span class="nowline" id="nowline">《火焰纹章 万缕千丝》高强度游玩探索中…</span><span class="nowtime">11-26 更新</span></div>
+  <div class="nowbar"><span class="spk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8"/></svg></span><span class="nowlabel">Now</span><span class="nowline" id="nowline">investigating the power of now...</span><span class="nowtime">11-26 更新</span></div>
   <div class="split">
     <a class="gate work" href="{{ '/work/' | relative_url }}"><div class="gate-k">Work</div><h3>研究与工程</h3><p>4 条研究主线 · 10 篇论文 · 19 个项目 · 39 篇记录</p><div class="arw">↗</div></a>
     <a class="gate life" href="{{ '/life/' | relative_url }}"><div class="gate-k">Life</div><h3>生活与记录</h3><p>{{ site.literature.size }} 篇文字 · {{ site.data.craft.size }} 件手作 · {{ site.data.douban.books.size | plus: site.data.douban.movies.size | plus: site.data.douban.games.size }} 条读书观影</p><div class="arw">↗</div></a>
@@ -43,6 +43,6 @@ description: 孙沁璇的个人主页：多模态 SLAM、惯性/磁导航、手�
 </section>
 
 <script>
-var NOWS=["《火焰纹章 万缕千丝》高强度游玩探索中…","近期高强度带娃，不接兼职…"],ni=0,nl=document.getElementById('nowline');
+var NOWS=["investigating the power of now...","近期高强度带娃，不接兼职…"],ni=0,nl=document.getElementById('nowline');
 if(nl&&NOWS.length>1){setInterval(function(){ni=(ni+1)%NOWS.length;nl.style.opacity='0';setTimeout(function(){nl.textContent=NOWS[ni];nl.style.opacity='1'},260)},5600)}
 </script>
