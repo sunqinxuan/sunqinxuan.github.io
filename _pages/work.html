@@ -14,7 +14,7 @@ description: 孙沁璇的四条研究主线：面-线与多模态特征 SLAM、�
 {% for t in site.data.work.themes %}
 {% assign pubs = t.pubs | sort: 'date' | reverse %}{% assign projs = t.projs | sort: 'date' | reverse %}{% assign posts = t.posts | sort: 'date' | reverse %}
 <div class="tpane{% if forloop.first %} on{% endif %}" id="tp-{{ t.id }}">
-  <p style="color:#514a41;font-size:16px;margin:18px 0 6px;max-width:64ch">{{ t.sub }}</p>
+  <p class="tsub">{{ t.sub }}</p>
   <div class="sec-h" style="margin-top:26px"><h2 style="font-size:19px">论文</h2><span class="more">{{ pubs.size }} 篇</span></div>
   {% for p in pubs %}<div class="pub"><div class="yr">{{ p.date | slice: 0,4 }}</div><div><h4><a href="{{ p.permalink | relative_url }}">{{ p.title }}</a></h4><div class="au">{{ p.venue }} · {{ p.date }}</div>{% if p.excerpt != "" %}<div class="ve">{{ p.excerpt | slice: 0,150 }}</div>{% endif %}</div></div>
   {% endfor %}
