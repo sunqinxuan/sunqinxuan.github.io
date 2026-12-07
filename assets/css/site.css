@@ -197,3 +197,10 @@ main{max-width:1120px;margin:0 auto;padding:0 32px 80px}
 .highlight .w{color:#93a1a1}
 .entry-body .highlighter-rouge{margin:1.4em 0}
 .entry-body .highlighter-rouge pre{margin:0}
+
+/* CV canvas viewer: isolate every new selector from Rouge token classes. */
+.cvjs-viewer{max-width:100%;min-width:0}
+.cvjs-viewer [hidden]{display:none!important}
+.cvjs-status{padding:30px 18px;text-align:center;color:var(--mut);font-size:14px}
+.cvjs-pages{display:flex;flex-direction:column;gap:22px;width:100%;min-width:0;background:var(--bg)}
+.cvjs-page{display:block;width:100%;max-width:100%;height:auto;background:#fff}
