@@ -1,0 +1,87 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>孙沁璇 Qinxuan Sun</title>
+  <subtitle>多模态 SLAM、惯性/磁导航、手作与文字</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/' | absolute_url }}</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author>
+    <name>孙沁璇</name>
+    <uri>{{ '/' | absolute_url }}</uri>
+  </author>
+  <generator>Jekyll</generator>
+
+  {%- comment -%} 工作：研究日志、文献、论文、作品、项目，按日期倒序取最近 30 条 {%- endcomment -%}
+  {%- assign work = site.documents | sort: 'date', 'first' | reverse -%}
+  {%- assign wcount = 0 -%}
+  {%- for doc in work -%}
+    {%- if doc.date and wcount < 30 -%}
+      {%- assign wcount = wcount | plus: 1 -%}
+  <entry>
+    <title>{{ doc.title | xml_escape }}</title>
+    <link href="{{ doc.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ doc.url | absolute_url }}</id>
+    <published>{{ doc.date | date_to_xmlschema }}</published>
+    <updated>{{ doc.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ doc.excerpt | markdownify | strip_html | truncate: 160 | xml_escape }}</summary>
+  </entry>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} 生活：时光记忆，取最近 5 条 {%- endcomment -%}
+  {%- assign moments = site.data.moments | sort: 'date' | reverse -%}
+  {%- for m in moments limit: 5 %}
+  <entry>
+    <title>{{ m.text | xml_escape }}</title>
+    <link href="{{ '/moments/' | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ '/moments/' | append: m.date | absolute_url }}</id>
+    <published>{{ m.date | date_to_xmlschema }}</published>
+    <updated>{{ m.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ m.text | xml_escape }}{% if m.image %} · {{ m.image | absolute_url }}{% endif %}</summary>
+  </entry>
+  {%- endfor -%}
+
+  {%- assign db = site.data.douban -%}
+
+  {%- assign books = db.books | sort: 'date' | reverse -%}
+  {%- for b in books limit: 10 %}
+  <entry>
+    <title>{{ b.title | xml_escape }} · 书</title>
+    <link href="{{ b.link }}" rel="alternate" type="text/html"/>
+    <id>{{ b.link }}</id>
+    <published>{{ b.date | date_to_xmlschema }}</published>
+    <updated>{{ b.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ b.date }} 读完，{{ b.rating }}/5 星{% if b.comment %} · {{ b.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if b.meta %} · {{ b.meta | xml_escape }}{% endif %}</summary>
+  </entry>
+  {%- endfor -%}
+
+  {%- assign movies = db.movies | sort: 'date' | reverse -%}
+  {%- for v in movies limit: 10 %}
+  <entry>
+    <title>{{ v.title | xml_escape }} · 电影</title>
+    <link href="{{ v.link }}" rel="alternate" type="text/html"/>
+    <id>{{ v.link }}</id>
+    <published>{{ v.date | date_to_xmlschema }}</published>
+    <updated>{{ v.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ v.date }} 看过，{{ v.rating }}/5 星{% if v.comment %} · {{ v.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if v.meta %} · {{ v.meta | xml_escape }}{% endif %}</summary>
+  </entry>
+  {%- endfor -%}
+
+  {%- assign games = db.games | sort: 'date' | reverse -%}
+  {%- for g in games limit: 10 %}
+  <entry>
+    <title>{{ g.title | xml_escape }} · 游戏</title>
+    <link href="{{ g.link }}" rel="alternate" type="text/html"/>
+    <id>{{ g.link }}</id>
+    <published>{{ g.date | date_to_xmlschema }}</published>
+    <updated>{{ g.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ g.date }} 玩过，{{ g.rating }}/5 星{% if g.comment %} · {{ g.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if g.meta %} · {{ g.meta | xml_escape }}{% endif %}</summary>
+  </entry>
+  {%- endfor -%}
+</feed>
