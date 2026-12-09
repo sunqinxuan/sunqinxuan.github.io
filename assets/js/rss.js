@@ -80,12 +80,18 @@
     copyTimer = window.setTimeout(resetCopy, 2000);
   }
 
+  function syncScale() {
+    var scale = (window.visualViewport && window.visualViewport.scale) || 1;
+    modal.classList.toggle('is-zoomed', scale < 0.7);
+  }
+
   function open(trigger) {
     if (isOpen()) return;
     window.clearTimeout(closeTimer);
     closeTimer = 0;
     lastTrigger = trigger || document.activeElement;
     syncUrl();
+    syncScale();
     resetCopy();
     modal.removeAttribute('hidden');
     void modal.offsetWidth;

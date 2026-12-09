@@ -226,5 +226,11 @@ main{max-width:1120px;margin:0 auto;padding:0 32px 80px}
 .rss-btn-main{background:var(--green);border-color:var(--green);color:#f4f1ea}
 .rss-btn-main:hover{background:#254238;border-color:#254238;color:#fff}
 .rss-btn-main.is-done{background:var(--green2);border-color:#cfdfd8;color:var(--green)}
+.rss-modal.is-zoomed .rss-card{width:min(920px,calc(100vw - 40px));max-width:none;padding:48px 48px 38px}
+.rss-modal.is-zoomed .rss-h{font-size:46px}
+.rss-modal.is-zoomed .rss-d{margin:16px 0 28px;font-size:36px}
+.rss-modal.is-zoomed .rss-url{font-size:34px;padding:20px 24px}
+.rss-modal.is-zoomed .rss-acts{margin-top:32px;gap:16px}
+.rss-modal.is-zoomed .rss-btn{font-size:34px;padding:20px 34px}
 @media (prefers-reduced-motion: reduce){.rss-mask,.rss-card{transition:none}}
 @media (max-width:420px){.rss-modal{padding:14px}.rss-card{padding:24px 20px 18px}}
