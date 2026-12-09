@@ -85,6 +85,13 @@
     copyTimer = window.setTimeout(resetCopy, 2000);
   }
 
+  function lockBg(on) {
+    var mainEl = document.querySelector('main');
+    if (!mainEl) return;
+    if (on) mainEl.setAttribute('inert', '');
+    else mainEl.removeAttribute('inert');
+  }
+
   function syncScale() {
     var scale = (window.visualViewport && window.visualViewport.scale) || 1;
     modal.classList.toggle('is-zoomed', scale < 0.7);
@@ -102,6 +109,7 @@
     void modal.offsetWidth;
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    lockBg(true);
     document.addEventListener('keydown', onKeydown);
     copyBtn.focus();
   }
@@ -111,6 +119,7 @@
     modal.classList.remove('is-open');
     document.removeEventListener('keydown', onKeydown);
     document.body.style.overflow = '';
+    lockBg(false);
     resetCopy();
     var restore = function () {
       window.clearTimeout(closeTimer);
