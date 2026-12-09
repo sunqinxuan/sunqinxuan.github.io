@@ -9,7 +9,7 @@
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="alternate" type="application/atom+xml" title="孙沁璇" href="{{ '/feed.xml' | relative_url }}">
 <link rel="icon" href="{{ '/images/avatar.jpg' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261211">
 </head>
 <body>
 <div class="top">
@@ -25,7 +25,7 @@
 </div>
 <main>
 {{ content }}
-<div class="foot"><span>© {{ site.time | date: '%Y' }} 孙沁璇 Qinxuan Sun</span></div>
+<div class="foot"><span>© {{ site.time | date: '%Y' }} 孙沁璇 Qinxuan Sun</span><a class="to-top" href="#" data-to-top>回到顶部 ↑</a></div>
 </main>
 {% include rss-modal.html %}
 {% if page.collection == "posts" or page.collection == "publications" or page.collection == "projects" or page.layout == "literature-post" %}
@@ -33,5 +33,21 @@
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 {% endif %}
 <script src="{{ '/assets/js/rss.js' | relative_url }}?v=20261210" defer></script>
+<script>
+(function () {
+  var link = document.querySelector('[data-to-top]');
+  if (!link) return;
+  link.addEventListener('click', function (e) {
+    if (!window.scrollTo) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var brand = document.querySelector('.brand');
+    if (brand) {
+      try { brand.focus({ preventScroll: true }); } catch (err) { brand.focus(); }
+    }
+  });
+})();
+</script>
 </body>
 </html>
