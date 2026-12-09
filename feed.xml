@@ -23,13 +23,17 @@ sitemap: false
   {%- for doc in work -%}
     {%- if doc.date and wcount < 30 -%}
       {%- assign wcount = wcount | plus: 1 -%}
+      {%- assign wsum = doc.excerpt | strip_html | strip -%}
+      {%- if wsum == "" -%}
+        {%- assign wsum = doc.title -%}
+      {%- endif -%}
   <entry>
     <title>{{ doc.title | xml_escape }}</title>
     <link href="{{ doc.url | absolute_url }}" rel="alternate" type="text/html"/>
     <id>{{ doc.url | absolute_url }}</id>
     <published>{{ doc.date | date_to_xmlschema }}</published>
     <updated>{{ doc.date | date_to_xmlschema }}</updated>
-    <summary type="text">{{ doc.excerpt | markdownify | strip_html | truncate: 160 | xml_escape }}</summary>
+    <summary type="text">{{ wsum | truncate: 160 | xml_escape }}</summary>
   </entry>
     {%- endif -%}
   {%- endfor -%}
@@ -51,37 +55,43 @@ sitemap: false
 
   {%- assign books = db.books | sort: 'date' | reverse -%}
   {%- for b in books limit: 10 %}
+  {%- assign bc = b.comment | strip_html | strip -%}
+  {%- assign bm = b.meta | strip -%}
   <entry>
     <title>{{ b.title | xml_escape }} · 书</title>
-    <link href="{{ b.link }}" rel="alternate" type="text/html"/>
-    <id>{{ b.link }}</id>
+    <link href="{{ b.link | xml_escape }}" rel="alternate" type="text/html"/>
+    <id>{{ b.link | xml_escape }}</id>
     <published>{{ b.date | date_to_xmlschema }}</published>
     <updated>{{ b.date | date_to_xmlschema }}</updated>
-    <summary type="text">{{ b.date }} 读完，{{ b.rating }}/5 星{% if b.comment %} · {{ b.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if b.meta %} · {{ b.meta | xml_escape }}{% endif %}</summary>
+    <summary type="text">{{ b.date }} 读完，{{ b.rating }}/5 星{% if bc != "" %} · {{ bc | truncate: 140 | xml_escape }}{% endif %}{% if bm != "" %} · {{ bm | xml_escape }}{% endif %}</summary>
   </entry>
   {%- endfor -%}
 
   {%- assign movies = db.movies | sort: 'date' | reverse -%}
   {%- for v in movies limit: 10 %}
+  {%- assign vc = v.comment | strip_html | strip -%}
+  {%- assign vm = v.meta | strip -%}
   <entry>
     <title>{{ v.title | xml_escape }} · 电影</title>
-    <link href="{{ v.link }}" rel="alternate" type="text/html"/>
-    <id>{{ v.link }}</id>
+    <link href="{{ v.link | xml_escape }}" rel="alternate" type="text/html"/>
+    <id>{{ v.link | xml_escape }}</id>
     <published>{{ v.date | date_to_xmlschema }}</published>
     <updated>{{ v.date | date_to_xmlschema }}</updated>
-    <summary type="text">{{ v.date }} 看过，{{ v.rating }}/5 星{% if v.comment %} · {{ v.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if v.meta %} · {{ v.meta | xml_escape }}{% endif %}</summary>
+    <summary type="text">{{ v.date }} 看过，{{ v.rating }}/5 星{% if vc != "" %} · {{ vc | truncate: 140 | xml_escape }}{% endif %}{% if vm != "" %} · {{ vm | xml_escape }}{% endif %}</summary>
   </entry>
   {%- endfor -%}
 
   {%- assign games = db.games | sort: 'date' | reverse -%}
   {%- for g in games limit: 10 %}
+  {%- assign gc = g.comment | strip_html | strip -%}
+  {%- assign gm = g.meta | strip -%}
   <entry>
     <title>{{ g.title | xml_escape }} · 游戏</title>
-    <link href="{{ g.link }}" rel="alternate" type="text/html"/>
-    <id>{{ g.link }}</id>
+    <link href="{{ g.link | xml_escape }}" rel="alternate" type="text/html"/>
+    <id>{{ g.link | xml_escape }}</id>
     <published>{{ g.date | date_to_xmlschema }}</published>
     <updated>{{ g.date | date_to_xmlschema }}</updated>
-    <summary type="text">{{ g.date }} 玩过，{{ g.rating }}/5 星{% if g.comment %} · {{ g.comment | strip_html | truncate: 140 | xml_escape }}{% endif %}{% if g.meta %} · {{ g.meta | xml_escape }}{% endif %}</summary>
+    <summary type="text">{{ g.date }} 玩过，{{ g.rating }}/5 星{% if gc != "" %} · {{ gc | truncate: 140 | xml_escape }}{% endif %}{% if gm != "" %} · {{ gm | xml_escape }}{% endif %}</summary>
   </entry>
   {%- endfor -%}
 </feed>

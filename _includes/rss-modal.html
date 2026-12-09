@@ -3,6 +3,7 @@
   <div class="rss-card" role="dialog" aria-modal="true" aria-labelledby="rss-title">
     <h2 class="rss-h" id="rss-title">订阅</h2>
     <p class="rss-d">工作与生活的更新都会推送。</p>
+    <p class="rss-status" role="status" aria-live="polite" data-rss-status></p>
     <input class="rss-url" id="rss-url" type="text" readonly value="{{ '/feed.xml' | absolute_url }}" aria-label="RSS 订阅地址" spellcheck="false" data-rss-url>
     <div class="rss-acts">
       <button class="rss-btn rss-btn-main" type="button" data-rss-copy>复制链接</button>
