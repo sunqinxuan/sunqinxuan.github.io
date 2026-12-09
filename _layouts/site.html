@@ -25,7 +25,7 @@
 </div>
 <main>
 {{ content }}
-<div class="foot"><span>© {{ site.time | date: '%Y' }} 孙沁璇 Qinxuan Sun</span><span><a href="{{ '/feed.xml' | relative_url }}" data-rss-open>RSS</a></span></div>
+<div class="foot"><span>© {{ site.time | date: '%Y' }} 孙沁璇 Qinxuan Sun</span></div>
 </main>
 {% include rss-modal.html %}
 {% if page.collection == "posts" or page.collection == "publications" or page.collection == "projects" or page.layout == "literature-post" %}
