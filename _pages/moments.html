@@ -25,8 +25,10 @@ nav: life
       {% if m.quote and m.quote != "" %}
       <blockquote class="mom-q">
         <p>{{ m.quote }}</p>
-        {% if m.source_url and m.source_url != "" %}
-        <footer>—— <a href="{{ m.source_url }}" target="_blank" rel="noopener">《{{ m.source_title }}》</a>{% if m.source_author and m.source_author != "" %} By {{ m.source_author }}{% endif %}</footer>
+        {% if m.source_title and m.source_title != "" %}
+        <footer>—— {% if m.source_url and m.source_url != "" %}<a href="{{ m.source_url }}" target="_blank" rel="noopener">《{{ m.source_title }}》</a>{% else %}《{{ m.source_title }}》{% endif %}{% if m.source_author and m.source_author != "" %} By {{ m.source_author }}{% endif %}</footer>
+        {% elsif m.source_author and m.source_author != "" %}
+        <footer>—— By {{ m.source_author }}</footer>
         {% endif %}
       </blockquote>
       {% endif %}
